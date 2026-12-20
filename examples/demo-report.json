@@ -1,0 +1,54 @@
+{
+  "tool": "SessionBoundary",
+  "version": "1.0.0",
+  "findings": [
+    {
+      "id": "SB-RESIDUAL-CANARY",
+      "category": "residual_sensitive_data",
+      "severity": "high",
+      "confidence": "high",
+      "title": "Test canary remains in captured app data",
+      "path": "app_webview/Local Storage/leveldb.log",
+      "evidence": "Configured canary 'SB-L\u2026' was found in app-private persistent storage; value redacted.",
+      "recommendation": "Verify whether the value is sensitive and should have been cleared at session termination. Inspect the owning record and lifecycle logic.",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "SB-RESIDUAL-CANARY",
+      "category": "residual_sensitive_data",
+      "severity": "high",
+      "confidence": "high",
+      "title": "Test canary remains in captured app data",
+      "path": "databases/app.db",
+      "evidence": "Configured canary 'SB-L\u2026' was found in app-private persistent storage; value redacted.",
+      "recommendation": "Verify whether the value is sensitive and should have been cleared at session termination. Inspect the owning record and lifecycle logic.",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "SB-SENSITIVE-KEY",
+      "category": "credential_residue",
+      "severity": "low",
+      "confidence": "low",
+      "title": "Sensitive-data field names found",
+      "path": "shared_prefs/session.xml",
+      "evidence": "Sensitive field-name indicators: refresh_token. Values are not displayed.",
+      "recommendation": "Review the associated values and confirm whether they are cleared or rendered inaccessible after logout.",
+      "status": "OBSERVED"
+    },
+    {
+      "id": "SB-PII-EMAIL",
+      "category": "personal_data_residue",
+      "severity": "low",
+      "confidence": "medium",
+      "title": "Email-like personal data remains in captured data",
+      "path": "shared_prefs/session.xml",
+      "evidence": "At least one email-shaped value was detected; values are redacted.",
+      "recommendation": "Check whether this personal data is expected to persist after logout and whether it is account-specific.",
+      "status": "OBSERVED"
+    }
+  ],
+  "limitations": [
+    "Indicator detection is heuristic; validate findings manually.",
+    "Local evidence cannot prove server-side session invalidation."
+  ]
+}
