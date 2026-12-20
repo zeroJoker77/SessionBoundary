@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+evidence/
+reports/
+lab-evidence/
+*.db
+*.sqlite*
