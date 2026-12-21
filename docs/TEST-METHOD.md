@@ -22,7 +22,7 @@ Assess whether account-specific client-side artifacts remain accessible after an
 6. Without clearing app data, capture an `after` snapshot.
 7. Compare snapshots and investigate changed, added, or removed artifacts.
 8. Search for canaries and credential-shaped indicators. Validate whether remaining data is actually accessible to a subsequent session or local attacker within the engagement threat model.
-9. If server-side revocation is in scope, use a separately captured test credential against an authorized test API and verify the server rejects it after termination. SessionBoundary does not perform this replay.
+9. If server-side revocation is in scope, use a separately captured test credential against an authorized test API and verify the server rejects it after termination. SessionBoundary's `server-check` command can perform this single-request check against a tester-supplied HTTPS test endpoint; it still cannot infer every server-side revocation path on its own.
 10. Repeat independently for each termination event and, where applicable, for account B.
 
 ## Interpretation
