@@ -14,7 +14,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path, PurePosixPath
 from typing import Iterable
 
-TOOL_VERSION = "1.0.0"
+TOOL_VERSION = "2.0.0"
 MAX_FILE_SIZE = 25 * 1024 * 1024
 SENSITIVE_KEY_RE = re.compile(
     r"(?i)(access[_-]?token|refresh[_-]?token|id[_-]?token|session[_-]?id|authorization|password|passwd|secret|api[_-]?key|cookie)"
@@ -271,6 +271,27 @@ def write_report(result: dict, output: Path, fmt: str) -> Path:
 
 def _esc(value: str) -> str:
     return (str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#x27;"))
+
+
+def compare_accounts(account_a: Path, account_b: Path, canaries_a: list[str]) -> dict:
+    """Search account B's captured evidence for account A's canaries.
+
+    A hit is a potential cross-account exposure indicator, not confirmed proof
+    that account B's user interface or API actually exposes the data.
+    """
+    findings = analyze_snapshot(account_b, canaries_a)
+    matches = [f for f in findings if f.id == "SB-RESIDUAL-CANARY"]
+    return {
+        "account_a_snapshot": str(account_a),
+        "account_b_snapshot": str(account_b),
+        "cross_account_indicators": [asdict(f) for f in matches],
+        "assessment": "POTENTIAL_CROSS_ACCOUNT_EXPOSURE" if matches else "NO_CONFIGURED_CANARY_FOUND",
+        "limitation": (
+            "A marker found in account B's captured evidence is an indicator, not proof of "
+            "UI/API accessibility or exploitability. Validate the account context and access "
+            "path manually."
+        ),
+    }
 
 
 def init_lab(path: Path) -> None:
