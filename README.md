@@ -5,6 +5,7 @@
 SessionBoundary helps mobile application security testers collect and compare authorized Android app-private evidence around logout, timeout, and account-switching events, and optionally cross-check server-side session revocation. It focuses on a practical testing gap related to [OWASP MASWE-0024](https://mas.owasp.org/MASWE-0024/): sensitive data or authenticated state remaining accessible after session termination.
 
 > Status: research prototype. It is an evidence collection and triage helper, not an automated proof of session invalidation or a replacement for a full mobile penetration test.
+> Originally built in 2020; substantially rebuilt in 2026 (v2.0.0) with cross-account checks and server-side revocation checks on top of the original capture/analyze/compare workflow (v1.0.0).
 
 ## What it does
 
